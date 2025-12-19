@@ -1,0 +1,61 @@
+<head>
+    <title>Калькулятор валют</title>
+</head>
+<body>
+
+Купити:
+<select id="from">
+    <option value="uah">Гривні</option>
+    <option value="usd">Долари</option>
+    <option value="eur">Євро</option>
+</select>
+
+<br><br>
+
+За:
+<select id="to">
+    <option value="uah">Гривні</option>
+    <option value="usd">Долари</option>
+    <option value="eur">Євро</option>
+</select>
+
+<br><br>
+
+Сума:
+<input type="number" id="sum">
+
+<p>Результат: <b id="res">0</b></p>
+
+<script>
+    let rates = {
+        uah: 1,
+        usd: 42,
+        eur: 49
+    };
+
+    let from = document.getElementById("from");
+    let to = document.getElementById("to");
+    let sum = document.getElementById("sum");
+    let res = document.getElementById("res");
+
+    function calc() {
+        if (from.value === to.value) {
+            res.innerText = "Виберіть різні валюти";
+            return;
+        }
+
+        if (sum.value === "") {
+            res.innerText = 0;
+            return;
+        }
+
+        res.innerText = (sum.value * rates[from.value] / rates[to.value]).toFixed(2);
+    }
+
+    from.onchange = calc;
+    to.onchange = calc;
+    sum.oninput = calc;
+</script>
+
+</body>
+</html>
